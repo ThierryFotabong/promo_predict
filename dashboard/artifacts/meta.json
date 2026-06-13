@@ -59,16 +59,25 @@
   "last_observed_yw": 202617,
   "n_series": 377,
   "target": "log_sales_units",
-  "smearing": 1.043522669382078,
-  "best_iter": 1066,
-  "conformal_q95": 0.9651553721177263,
+  "smearing": null,
+  "best_iter": null,
+  "conformal_q95": 0.5811834340544018,
   "test_metrics": {
-    "WMAPE": 28.57,
-    "MAPE": 36.7,
-    "MAE": 3013.6,
-    "RMSE": 8164.7,
-    "R2_units": 0.8243,
-    "R2_log": 0.9424,
-    "bias": 0.962
-  }
+    "WMAPE": 21.14,
+    "MAE": 2230.4,
+    "RMSE": 6430.7,
+    "R2_units": 0.891,
+    "R2_log": 0.9768,
+    "bias": 0.954
+  },
+  "model_version": "V3_ensemble_catboost_deepxgb",
+  "plan_known_cols": [
+    "discount_depth",
+    "price_index",
+    "effective_discount_from_price",
+    "Weighted Distribution",
+    "Numeric Distribution",
+    "dist_gap"
+  ],
+  "caveat": "plan-known cols use realised values in training; test WMAPE is an upper bound on deployable accuracy"
 }

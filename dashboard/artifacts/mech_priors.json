@@ -32,7 +32,10 @@
     "multibuy_pct_off_avg_required_qty": null,
     "pct_off_max_disc": null,
     "pct_off_avg_disc": null,
-    "pct_off_total_skus": 0.0
+    "pct_off_total_skus": 0.0,
+    "discount_depth": 0.0,
+    "price_index": 1.0,
+    "effective_discount_from_price": 0.0
   },
   "bogof": {
     "ipv_distinct_mechanism_n": 1.0,
@@ -67,7 +70,10 @@
     "multibuy_pct_off_avg_required_qty": 2.0,
     "pct_off_max_disc": 0.5,
     "pct_off_avg_disc": 0.5,
-    "pct_off_total_skus": 0.0
+    "pct_off_total_skus": 0.0,
+    "discount_depth": 0.0743034055727555,
+    "price_index": 0.925696594427245,
+    "effective_discount_from_price": 0.0743034055727555
   },
   "fixed_price_bundle": {
     "ipv_distinct_mechanism_n": 1.0,
@@ -102,7 +108,10 @@
     "multibuy_pct_off_avg_required_qty": 4.0,
     "pct_off_max_disc": 0.4004004004004,
     "pct_off_avg_disc": 0.400266217722275,
-    "pct_off_total_skus": 0.0
+    "pct_off_total_skus": 0.0,
+    "discount_depth": 0.0908689842652107,
+    "price_index": 0.909089246436452,
+    "effective_discount_from_price": 0.090910753563548
   },
   "fixed_price_single": {
     "ipv_distinct_mechanism_n": 1.0,
@@ -137,7 +146,10 @@
     "multibuy_pct_off_avg_required_qty": 2.0,
     "pct_off_max_disc": 0.40182648401826,
     "pct_off_avg_disc": 0.40047675804529,
-    "pct_off_total_skus": 0.0
+    "pct_off_total_skus": 0.0,
+    "discount_depth": 0.0324344023323617,
+    "price_index": 0.967565597667638,
+    "effective_discount_from_price": 0.0324344023323616
   },
   "multibuy_absolute_off": {
     "ipv_distinct_mechanism_n": 1.0,
@@ -172,7 +184,10 @@
     "multibuy_pct_off_avg_required_qty": null,
     "pct_off_max_disc": null,
     "pct_off_avg_disc": null,
-    "pct_off_total_skus": 0.0
+    "pct_off_total_skus": 0.0,
+    "discount_depth": -0.0782608695652174,
+    "price_index": 1.07826086956522,
+    "effective_discount_from_price": -0.0782608695652174
   },
   "multibuy_pct_off": {
     "ipv_distinct_mechanism_n": 1.0,
@@ -207,7 +222,10 @@
     "multibuy_pct_off_avg_required_qty": 2.0,
     "pct_off_max_disc": 0.33551198257081,
     "pct_off_avg_disc": 0.28423010846693,
-    "pct_off_total_skus": 0.0
+    "pct_off_total_skus": 0.0,
+    "discount_depth": 0.079107505070994,
+    "price_index": 0.920892494929006,
+    "effective_discount_from_price": 0.079107505070994
   },
   "pct_off": {
     "ipv_distinct_mechanism_n": 1.0,
@@ -242,7 +260,10 @@
     "multibuy_pct_off_avg_required_qty": 2.0,
     "pct_off_max_disc": 0.5,
     "pct_off_avg_disc": 0.375020812352445,
-    "pct_off_total_skus": 5.0
+    "pct_off_total_skus": 5.0,
+    "discount_depth": 0.0270912547528518,
+    "price_index": 0.972908745247148,
+    "effective_discount_from_price": 0.0270912547528518
   },
   "__no_promo__": {
     "ipv_distinct_mechanism_n": 0.0,
@@ -277,6 +298,9 @@
     "multibuy_pct_off_avg_required_qty": null,
     "pct_off_max_disc": null,
     "pct_off_avg_disc": null,
-    "pct_off_total_skus": 0.0
+    "pct_off_total_skus": 0.0,
+    "discount_depth": 0.0,
+    "price_index": 1.0,
+    "effective_discount_from_price": 0.0
   }
 }

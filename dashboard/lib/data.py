@@ -1,10 +1,11 @@
-"""Load the model and all pre-built artifacts (cached for Streamlit)."""
+"""Load the V3 ensemble (CatBoost + deep XGB) and all artifacts — cached."""
 from __future__ import annotations
 from functools import lru_cache
 from pathlib import Path
 import json
 import pandas as pd
 import xgboost as xgb
+from catboost import CatBoostRegressor
 
 BASE = Path(__file__).resolve().parent.parent
 ART = BASE / "artifacts"
@@ -22,18 +23,22 @@ def _json(p: Path):
 def load_artifacts() -> dict:
     card = _json(MODEL / "model_card.json")
 
-    booster = xgb.Booster()
-    booster.load_model(str(MODEL / "xgb_final.json"))
+    xgb_deep = xgb.Booster()
+    xgb_deep.load_model(str(MODEL / "xgb_deep.ubj"))   # sliced to best_iter: no iteration_range
+    cat = CatBoostRegressor()
+    cat.load_model(str(MODEL / "catboost.cbm"))
 
     history = pd.read_parquet(ART / "history_panel.parquet")
     history = history.sort_values(KEYS + ["yw"]).reset_index(drop=True)
 
     return {
         "card": card,
-        "booster": booster,
+        "xgb_deep": xgb_deep,
+        "catboost": cat,
         "feature_cols": card["feature_cols"],
-        "smearing": float(card["smearing"]),
-        "best_iter": int(card["best_iter"]),
+        "plan_known_cols": card["plan_known_cols"],
+        "smear_xgb": float(card["members"]["xgb_deep"]["smearing"]),
+        "smear_cat": float(card["members"]["catboost"]["smearing"]),
         "q95": float(card["conformal_q95"]),
         "meta": _json(ART / "meta.json"),
         "te_lookup": _json(ART / "te_lookup.json"),
@@ -50,15 +55,8 @@ def load_artifacts() -> dict:
     }
 
 
-@lru_cache(maxsize=4096)
-def _series_index(store: str, brand: str, category: str) -> tuple:
-    """Cached positional slice bounds not needed; kept for API parity."""
-    return (store, brand, category)
-
-
 def get_series_history(art: dict, store: str, brand: str, category: str) -> pd.DataFrame:
-    """Return the observed weekly history for one (store, brand, category) series,
-    sorted ascending by yw. Empty frame if the series is unseen."""
+    """Observed weekly history for one series, sorted ascending by yw."""
     h = art["history"]
     m = (h.store_key == store) & (h.brand_key == brand) & (h.category_key == category)
     return h.loc[m].sort_values("yw").reset_index(drop=True)

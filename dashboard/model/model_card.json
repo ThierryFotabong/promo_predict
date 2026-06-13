@@ -1,19 +1,30 @@
 {
-  "model": "conservative_depth6",
-  "params": {
-    "max_depth": 6,
-    "learning_rate": 0.03,
-    "subsample": 0.8,
-    "colsample_bytree": 0.8,
-    "min_child_weight": 10,
-    "reg_alpha": 0.5,
-    "reg_lambda": 3.0,
-    "n_estimators": 3000
+  "model": "V3_ensemble_catboost_deepxgb",
+  "members": {
+    "xgb_deep": {
+      "params": {
+        "max_depth": 10,
+        "learning_rate": 0.019830662446843728,
+        "subsample": 0.9025367607999009,
+        "colsample_bytree": 0.849299940942392,
+        "min_child_weight": 9,
+        "reg_alpha": 0.4017406646784565,
+        "reg_lambda": 2.5188391239240606
+      },
+      "best_iter": 1818,
+      "smearing": 1.0013151802576505
+    },
+    "catboost": {
+      "best_iter": 2998,
+      "smearing": 1.0118023046709232
+    }
   },
-  "best_iter": 1066,
-  "smearing": 1.043522669382078,
-  "conformal_q95": 0.9651553721177263,
-  "coverage": 0.9495440729483283,
+  "weights": {
+    "xgb_deep": 0.5,
+    "catboost": 0.5
+  },
+  "conformal_q95": 0.5811834340544018,
+  "coverage": 0.947112462006079,
   "target": "log_sales_units",
   "feature_cols": [
     "is_promo",
@@ -111,35 +122,47 @@
     "promo_streak",
     "weeks_since_promo",
     "weeks_until_promo",
-    "disc_lag_1"
+    "disc_lag_1",
+    "discount_depth",
+    "price_index",
+    "effective_discount_from_price",
+    "Weighted Distribution",
+    "Numeric Distribution",
+    "dist_gap"
+  ],
+  "plan_known_cols": [
+    "discount_depth",
+    "price_index",
+    "effective_discount_from_price",
+    "Weighted Distribution",
+    "Numeric Distribution",
+    "dist_gap"
   ],
   "metrics": {
     "train": {
-      "WMAPE": 18.68,
-      "MAPE": 20.3,
-      "MAE": 2056.9,
-      "RMSE": 6145.3,
-      "R2_units": 0.9135,
-      "R2_log": 0.9797,
-      "bias": 0.974
+      "WMAPE": 7.5,
+      "MAE": 825.8,
+      "RMSE": 2620.5,
+      "R2_units": 0.9843,
+      "R2_log": 0.9975,
+      "bias": 0.985
     },
     "val": {
-      "WMAPE": 30.94,
-      "MAPE": 63.0,
-      "MAE": 3521.8,
-      "RMSE": 10340.7,
-      "R2_units": 0.7737,
-      "R2_log": 0.9387,
-      "bias": 0.963
+      "WMAPE": 22.64,
+      "MAE": 2577.0,
+      "RMSE": 8668.2,
+      "R2_units": 0.841,
+      "R2_log": 0.9765,
+      "bias": 0.947
     },
     "test": {
-      "WMAPE": 28.57,
-      "MAPE": 36.7,
-      "MAE": 3013.6,
-      "RMSE": 8164.7,
-      "R2_units": 0.8243,
-      "R2_log": 0.9424,
-      "bias": 0.962
+      "WMAPE": 21.14,
+      "MAE": 2230.4,
+      "RMSE": 6430.7,
+      "R2_units": 0.891,
+      "R2_log": 0.9768,
+      "bias": 0.954
     }
-  }
+  },
+  "caveat": "plan-known cols use realised values in training; test WMAPE is an upper bound on deployable accuracy"
 }

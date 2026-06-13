@@ -1,5 +1,10 @@
 """Counterfactual uplift = forecast(mechanism) - forecast(no promo), plus the
-improved DML / Causal-Forest causal benchmark for the (retailer, category)."""
+improved DML / Causal-Forest causal benchmark for the (retailer, category).
+
+V3: the forecast accepts a planned discount (brand-aggregate effective price
+reduction, as a fraction) and an optional Weighted-Distribution override for
+the target week.
+"""
 from __future__ import annotations
 from math import erf, sqrt
 import numpy as np
@@ -47,7 +52,9 @@ def dml_benchmark(retailer: str, category: str, units_baseline: float, art: dict
 
 
 def predict_full(retailer: str, brand: str, category: str, year: int, week: int,
-                 mech_class: str, sub_label: str, art: dict) -> dict:
+                 mech_class: str, sub_label: str, art: dict,
+                 discount: float | None = None,
+                 wd_override: float | None = None) -> dict:
     series = get_series_history(art, retailer, brand, category)
     base = forecast_scenario(series, year, week, "no_promo", "(no sub-option)",
                              retailer, brand, category, art)
@@ -59,7 +66,8 @@ def predict_full(retailer: str, brand: str, category: str, year: int, week: int,
         promo = base
     else:
         promo = forecast_scenario(series, year, week, mech_class, sub_label,
-                                  retailer, brand, category, art)
+                                  retailer, brand, category, art,
+                                  discount=discount, wd_override=wd_override)
         if not promo["ok"]:
             return {"ok": False, "reason": promo["reason"],
                     "inputs": _inputs(retailer, brand, category, year, week, mech_class, sub_label)}
@@ -68,7 +76,9 @@ def predict_full(retailer: str, brand: str, category: str, year: int, week: int,
     dml = dml_benchmark(retailer, category, ub, art)
     return {
         "ok": True,
-        "inputs": _inputs(retailer, brand, category, year, week, mech_class, sub_label),
+        "inputs": _inputs(retailer, brand, category, year, week, mech_class, sub_label,
+                          discount=promo.get("discount_used"),
+                          weighted_distribution=promo.get("wd_used")),
         "forecast": {
             "units_baseline": ub, "units_promo": up,
             "uplift_units": up - ub,
@@ -82,10 +92,16 @@ def predict_full(retailer: str, brand: str, category: str, year: int, week: int,
     }
 
 
-def _inputs(retailer, brand, category, year, week, mech_class, sub_label) -> dict:
-    return {"retailer": retailer, "brand": brand, "category": category,
-            "year": int(year), "week": int(week),
-            "mechanism_class": mech_class, "mechanism_signature": sub_label}
+def _inputs(retailer, brand, category, year, week, mech_class, sub_label,
+            discount=None, weighted_distribution=None) -> dict:
+    out = {"retailer": retailer, "brand": brand, "category": category,
+           "year": int(year), "week": int(week),
+           "mechanism_class": mech_class, "mechanism_signature": sub_label}
+    if discount is not None:
+        out["effective_discount"] = round(float(discount), 4)
+    if weighted_distribution is not None:
+        out["weighted_distribution"] = round(float(weighted_distribution), 2)
+    return out
 
 
 def predict_batch(rows: list[dict], art: dict) -> pd.DataFrame:
